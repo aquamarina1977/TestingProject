@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  tests:
+    build: .
+    container_name: sauce-demo-tests
+    volumes:
+      - ./allure-results:/app/allure-results
+      - ./allure-report:/app/allure-report
+    command: >
+      sh -c "pytest --browser=chrome --headless --alluredir=./allure-results &&
+             allure generate ./allure-results -o ./allure-report --clean"
